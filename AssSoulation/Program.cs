@@ -1,6 +1,7 @@
 ﻿using AssSoulation.GenericClass;
 using AssSoulation.Helpers;
 using System.Collections;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 
 namespace AssSoulation
@@ -21,7 +22,18 @@ namespace AssSoulation
             }
         }
 
-       
+        public static int FirstNonRepeatedCharIndex([DisallowNull] string val)
+        {
+            if (val.Length == 0) return -1;
+            Dictionary<char, int> charCount = new Dictionary<char, int>();
+            foreach (char ch in val)
+            {
+                if (charCount.ContainsKey(ch)) charCount[ch]++;
+                else charCount[ch] = 1;
+            }
+            for (int i = 0; i < val.Length; i++) if (charCount[val[i]] == 1) return i;
+            return -1;
+        }
         public static List<int> FindEven([DisallowNull] List <int>arr) {
             List<int> newList  = new List<int>(arr.Count);
             for (int i = 0; i < arr.Count; i++) if (arr[i] % 2 == 0) newList.Add(arr[i]);  
@@ -54,7 +66,9 @@ namespace AssSoulation
             #endregion
 
             #region q4
-
+            string val = "siwss";
+          
+            Console.WriteLine(val[FirstNonRepeatedCharIndex(val)]);
             #endregion
 
         }
